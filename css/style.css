@@ -278,7 +278,7 @@ body::after {
 .work__tab span { margin-right: 10px; }
 
 /* ---------- what I bring (water) ---------- */
-.bring { padding: clamp(80px, 12vh, 140px) var(--pad) clamp(60px, 10vh, 120px); text-align: center; }
+.bring { overflow-x: clip; padding: clamp(80px, 12vh, 140px) var(--pad) clamp(60px, 10vh, 120px); text-align: center; }
 .bring__title { max-width: 17ch; margin-inline: auto; }
 .bring__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); margin-top: clamp(40px, 7vh, 80px); }
 .bring__col { display: grid; gap: 10px; }
