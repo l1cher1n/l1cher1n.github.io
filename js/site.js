@@ -408,7 +408,31 @@ void main(){
         <div class="lb__bar"><button type="button" class="mini" data-go="-1">Previous</button><span class="lb__n" aria-live="polite"></span><button type="button" class="mini" data-go="1">Next</button><button type="button" class="mini" data-shut>Close</button></div>
       </dialog>`);
     const lb = $('.lb'), im = $('.lb__img', lb);
-    let pics = [], at = 0;
+    let pics = [], at = 0, home = null;
+    // morph between a thumbnail and the enlarged picture where the browser supports it
+    const morph = async (from, to, change) => {
+      if (RM || !document.startViewTransition || !from) { change(); return; }
+      from.style.viewTransitionName = 'art';
+      const vt = document.startViewTransition(async () => {
+        from.style.viewTransitionName = '';
+        change();
+        const el = to(); if (el) el.style.viewTransitionName = 'art';
+        if (el === im) await Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 600))]);
+      });
+      try { await vt.finished; } catch (e) { /* skipped */ }
+      im.style.viewTransitionName = ''; $$('.gal__item').forEach(b => (b.style.viewTransitionName = ''));
+    };
+    const thumbNow = () => {
+      const b = home && $(`[data-i="${at}"]`, home); if (!b) return null;
+      const r = b.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight ? b : null;
+    };
+    const shut = () => { if (lb.open) morph(im, thumbNow, () => lb.close()); };
+    const step = d => {
+      show(at + d);
+      if (!RM) im.animate([{ transform: `translateX(${d * 60}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.75,.1,1)' });
+    };
+    lb.addEventListener('cancel', e => { e.preventDefault(); shut(); });
     const show = i => {
       at = (i + pics.length) % pics.length;
       im.src = src(pics[at]); im.alt = pics[at].alt;
@@ -420,15 +444,111 @@ void main(){
       el.innerHTML = rows.map(r => `<div class="gal__row">${r.map(g => `<button type="button" class="gal__item" data-i="${list.indexOf(g)}" style="--r:${(g.w / g.h).toFixed(4)}" aria-label="Enlarge: ${esc(g.alt)}"><img src="${src(g, true)}" width="${g.w}" height="${g.h}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
       el.addEventListener('click', e => {
         const b = e.target.closest('.gal__item'); if (!b) return;
-        pics = list; show(+b.dataset.i); lb.showModal();
+        pics = list; home = el;
+        morph(b, () => im, () => { show(+b.dataset.i); lb.showModal(); });
+      });
+      el.addEventListener('pointerover', e => { // fetch the large file early
+        const b = e.target.closest('.gal__item'); if (b && !b._pre) { b._pre = new Image(); b._pre.src = src(list[+b.dataset.i]); }
       });
     });
     lb.addEventListener('click', e => {
       const go = e.target.closest('[data-go]');
-      if (go) show(at + +go.dataset.go);
-      else if (e.target !== im) lb.close();
+      if (go) step(+go.dataset.go);
+      else if (e.target !== im) shut();
     });
-    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  }
+
+  /* =================================================================
+     ILLUSTRATOR PAGE MOTION
+     1. the pointer paints artwork into the hero  2. the sketch draws
+     itself, then wobbles  3. pictures bleed in like ink and tilt.
+     ================================================================= */
+  if (page === 'illustrator' && !RM) {
+    /* 3. gallery */
+    const io = new IntersectionObserver(es => {
+      es.filter(x => x.isIntersecting).forEach((x, k) => {
+        const b = x.target, pic = $('img', b); io.unobserve(b);
+        const go = () => setTimeout(() => b.classList.add('is-in'), k * 130);
+        if (pic.complete) go(); else { pic.addEventListener('load', go, { once: true }); pic.addEventListener('error', go, { once: true }); }
+      });
+    }, { threshold: .12 });
+    $$('.gal__item').forEach(b => {
+      b.classList.add('ink');
+      b.addEventListener('animationend', () => b.classList.add('is-done'));
+      io.observe(b);
+      if (!FINE) return;
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        b.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) scale(1.025)`;
+      });
+      b.addEventListener('pointerleave', () => (b.style.transform = ''));
+    });
+
+    /* 2. sketch: lines wobble like hand-drawn animation */
+    const fig = $('.pathhero__fig');
+    if (fig) {
+      document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>');
+      const tb = $('#boil feTurbulence'); let seed = 1, timer = 0;
+      fig.style.filter = 'url(#boil)';
+      new IntersectionObserver(es => { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(() => { if (!document.hidden) tb.setAttribute('seed', (seed = seed % 4 + 1)); }, 170); }).observe(fig);
+    }
+
+    /* 1. hero painting */
+    const hero = $('.phero'), cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    cv.className = 'paint'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
+    const blot = new Image(); blot.src = 'assets/img/ink-mask.png';
+    const arts = ['moon-hydrangea', 'window-light', 'star-light'].map(n => ({ n, im: null }));
+    const load = a => { if (!a.im) { a.im = new Image(); a.im.src = `assets/img/art/${a.n}.webp`; } return a.im; };
+    load(arts[0]);
+    const LIFE = 2600;
+    let W = 0, H = 0, S = 1, dabs = [], art = 0, lx = null, ly = null, lastHand = -1e9, auto = null, nextAuto = 0, seen = false, raf = 0;
+    const size = () => { const r = hero.getBoundingClientRect(); S = Math.min(1, 1100 / r.width); W = cv.width = Math.round(r.width * S); H = cv.height = Math.round(r.height * S); };
+    size(); addEventListener('resize', size);
+    const dab = (x, y, now) => {
+      const d = lx === null ? 1e9 : Math.hypot(x - lx, y - ly), gap = W * .028;
+      if (d < gap) return;
+      const n = d > W * .5 ? 1 : Math.min(8, Math.floor(d / gap));
+      for (let i = 1; i <= n; i++) dabs.push({ x: n === 1 ? x : lx + (x - lx) * i / n, y: n === 1 ? y : ly + (y - ly) * i / n, t: now, a: Math.random() * 6.3, s: .8 + Math.random() * .5 });
+      if (dabs.length > 110) dabs.splice(0, dabs.length - 110);
+      lx = x; ly = y;
+    };
+    const frame = now => {
+      raf = seen && !document.hidden ? requestAnimationFrame(frame) : 0;
+      // nobody painting: the brush makes its own stroke now and then
+      if (!auto && now > nextAuto && now - lastHand > 3500 && !dabs.length) { auto = { t: now, y: .28 + Math.random() * .14, f: Math.random() < .5 ? 1 : -1 }; lx = null; }
+      if (auto) {
+        const k = (now - auto.t) / 1900;
+        if (k >= 1 || lastHand > auto.t) { auto = null; nextAuto = now + 3400; lx = null; }
+        else { const e = k * k * (3 - 2 * k); dab(W * (auto.f > 0 ? .06 + e * .88 : .94 - e * .88), H * (auto.y + .17 * Math.sin(k * 9)), now); }
+      }
+      const had = dabs.length;
+      dabs = dabs.filter(d => now - d.t < LIFE);
+      if (!had) return;
+      cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.clearRect(0, 0, W, H);
+      if (!dabs.length) { art = (art + 1) % arts.length; load(arts[art]); return; } // dry: next picture
+      const pic = load(arts[art]); load(arts[(art + 1) % arts.length]);
+      if (!pic.naturalWidth || !blot.naturalWidth) return;
+      const R = Math.max(150 * S, W * .2);
+      dabs.forEach(d => {
+        const k = (now - d.t) / LIFE, r = R * d.s * (.35 + .65 * (1 - Math.pow(1 - Math.min(1, k * 2.2), 3)));
+        cx.globalAlpha = k < .5 ? 1 : Math.max(0, 1 - (k - .5) * 2);
+        cx.setTransform(Math.cos(d.a), Math.sin(d.a), -Math.sin(d.a), Math.cos(d.a), d.x, d.y);
+        cx.drawImage(blot, -r / 2, -r / 2, r, r);
+      });
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-in';
+      const z = Math.max(W / pic.naturalWidth, H / pic.naturalHeight), w = pic.naturalWidth * z, h = pic.naturalHeight * z;
+      cx.drawImage(pic, (W - w) / 2, (H - h) * .22, w, h);
+      // shade behind the menu and the title so the text stays readable
+      const g = cx.createLinearGradient(0, 0, 0, H);
+      [[0, .62], [.14, .3], [.24, 0], [.34, 0], [.46, .5], [1, .72]].forEach(([p, o]) => g.addColorStop(p, `rgba(42,45,36,${o})`));
+      cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    };
+    hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), now = performance.now(); if (now - lastHand > 600) lx = null; lastHand = now; dab((e.clientX - r.left) * S, (e.clientY - r.top) * S, now); }, { passive: true });
+    const wake = () => { if (seen && !raf && !document.hidden) raf = requestAnimationFrame(frame); };
+    nextAuto = performance.now() + 900;
+    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; wake(); }).observe(hero);
+    document.addEventListener('visibilitychange', wake);
   }
 
   /* =================================================================
