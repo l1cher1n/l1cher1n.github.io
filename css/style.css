@@ -244,6 +244,9 @@ body::after {
 
 /* ---------- selected work (pinned) ---------- */
 .work { position: relative; height: calc(var(--n, 4) * 100svh + 40svh); }
+.work--one { height: 100svh; }
+.work--one .work__count, .work--one .work__hint, .work--one .work__tabs { display: none; }
+.work + .work { border-top: 1px solid var(--line); }
 .work__pin {
   position: sticky; top: 0; height: 100svh; display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto minmax(0, 1fr) auto;

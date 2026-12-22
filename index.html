@@ -69,10 +69,18 @@
     <a class="paths__fig paths__fig--ba" href="business-analyst.html" data-path="ba" tabindex="-1" aria-hidden="true"><span class="sketch sketch--ba"></span></a>
   </section>
 
-  <!-- 3. Selected work, pinned: each project develops out of the last -->
-  <section class="work paper" id="work" aria-labelledby="work-title">
+  <!-- 3. Selected work: one pinned section per path, so art and analysis stay separate -->
+  <section class="work paper" id="work-art" data-work="art" aria-labelledby="work-art-title">
     <div class="work__pin">
-      <div class="work__head label"><h2 id="work-title" style="font:inherit">Selected work</h2><span class="work__count">01 / 04</span><a class="u" href="illustrator.html" style="margin-left:24px">Illustration</a><a class="u" href="business-analyst.html">Business analysis</a></div>
+      <div class="work__head label"><h2 id="work-art-title" style="font:inherit">Selected illustration</h2><span class="work__count"></span><a class="u" href="illustrator.html" style="margin-left:24px">Illustrator page</a></div>
+      <div class="work__texts"></div>
+      <div class="work__media"><p class="work__hint">Keep scrolling for the next project</p></div>
+      <div class="work__tabs" role="group" aria-label="Jump to a project"></div>
+    </div>
+  </section>
+  <section class="work paper" id="work-ba" data-work="ba" aria-labelledby="work-ba-title">
+    <div class="work__pin">
+      <div class="work__head label"><h2 id="work-ba-title" style="font:inherit">Selected business analysis</h2><span class="work__count"></span><a class="u" href="business-analyst.html" style="margin-left:24px">Analyst page</a></div>
       <div class="work__texts"></div>
       <div class="work__media"><p class="work__hint">Keep scrolling for the next project</p></div>
       <div class="work__tabs" role="group" aria-label="Jump to a project"></div>

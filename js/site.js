@@ -300,16 +300,17 @@ void main(){
   const pathName = k => (D.paths && D.paths[k] ? D.paths[k].name : k);
 
   // selected work, pinned while you scroll
-  const work = $('.work');
-  if (work) {
-    const items = P.filter(p => p.featured);
+  $$('.work').forEach(work => {
+    const items = P.filter(p => p.featured && p.path === work.dataset.work);
     const n = items.length;
+    if (!n) { work.remove(); return; }
+    work.classList.toggle('work--one', n === 1); // a single project needs no scrolling steps
     work.style.setProperty('--n', n);
     const pad = i => String(i + 1).padStart(2, '0');
     $('.work__texts', work).innerHTML = items.map((p, i) => `
       <article class="work__text" data-i="${i}" aria-hidden="true">
-        <h3 class="work__title${p.title.split(' ').some(w => w.length > 9) ? ' work__title--long' : ''}">${esc(p.title)}</h3>
-        <p class="work__meta label">${esc(pathName(p.path))} / ${esc(p.category)}</p>
+        <h3 class="work__title${p.title.split(' ').some(w => w.length > 8) ? ' work__title--long' : ''}">${esc(p.title)}</h3>
+        <p class="work__meta label">${esc(p.category)}, ${esc(p.year)}</p>
         <p>${esc(p.summary)}</p>
         <a class="work__link pill" href="${projUrl(p)}" tabindex="-1"><span class="pill__txt">View case study</span><i class="pill__dot">${ARROW}</i></a>
       </article>`).join('');
@@ -332,12 +333,12 @@ void main(){
     onScroll(() => {
       const r = work.getBoundingClientRect();
       if (r.top > innerHeight * .55) return;
-      const p = clamp(-r.top / (r.height - innerHeight), 0, .9999), f = p * n;
+      const p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, .9999), f = p * n;
       set(Math.floor(f));
       tabs.forEach((t, j) => t.style.setProperty('--p', clamp(f - j)));
     });
     tabs.forEach((t, j) => t.addEventListener('click', () => { const g = geo(); scrollTo({ top: g.top + g.span * (j + .02) / n, behavior: RM ? 'auto' : 'smooth' }); }));
-  }
+  });
 
   // what I bring: hover a service to swap the picture in the dial
   const bring = $('.bring');
