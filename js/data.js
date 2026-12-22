@@ -99,27 +99,38 @@ LC.projects = [
     team: true, // "What we did" instead of "What I did"
     cover: 'assets/img/alter-cover.webp',
     summary: 'A portal for donating scam messages to one named researcher, and taking that access back at any time.',
-    role: 'Requirements analysis, in a team of four',
+    role: 'User needs analysis and solution brainstorming, in a team of four',
     tools: 'Next.js, TideCloak, TypeScript',
-    format: 'Local prototype with synthetic data, RMIT Hackathon 2026 (22–23 October)',
-    problem: 'Researchers need real scam messages, and Vietnamese and mixed Vietnamese–English examples are scarce. A forwarded scam often contains the donor’s bank details, phone number or a friend’s name. In a typical portal, whoever runs the server holds the key, so donors have to trust every administrator.',
+    format: 'Prototype website with synthetic data, RMIT Hackathon 2026 (22–23 October)',
+    mine: [
+      'Analysed what the users need.',
+      'Brainstormed the solution with the team.',
+      'Brainstormed the website.'
+    ],
+    problem: 'Researchers who study scams need the original wording, in English, Vietnamese or a mix of both. But a forwarded scam can contain the donor’s bank details, phone number or a friend’s name. In a typical portal, whoever runs the server holds the key, so donors have to trust every administrator.',
+    needs: [
+      ['As a donor, I want to choose exactly what I share, with whom and why.', 'One message, one named researcher and one stated purpose per donation.'],
+      ['As a donor, I want to keep my message private from the people who run the website.', 'The message is encrypted in the browser, and the server stores only the encrypted text.'],
+      ['As a donor, I want to change my mind.', 'The donor can withdraw access. The site also says what withdrawal cannot undo: anything already read.'],
+      ['As a researcher, I want the original wording.', 'The text is shared as written, with Vietnamese accents kept, and is not translated.']
+    ],
     what: 'A consent-based portal. Each donation is one decision: one message, one named researcher, one stated purpose, and the donor can withdraw it.',
     did: [
-      'Defined the three roles in the demo: a participant who donates, a researcher who is chosen, and a researcher who is not.',
-      'Designed the flow so that a message is encrypted in the donor’s browser and the server stores only the encrypted text.',
-      'Added a step where the donor confirms the researcher’s key fingerprint before sharing.',
-      'Built a local prototype with TideCloak sign-in and six synthetic messages.',
+      'Designed the flow around consent: choose, confirm the researcher, share, withdraw.',
+      'Built a prototype website with TideCloak sign-in, six synthetic messages and a simulated demo that needs no account.',
       'Ran a typical administrator-controlled portal through 10 checks, to show where it fails donors.',
-      'Wrote down the known limits, including what withdrawal cannot undo.'
+      'Wrote down the known limits of the design.'
     ],
-    steps: ['Problem', 'Trust model', 'Prototype', 'Checks', 'Demo'],
+    steps: ['User needs', 'Ideas', 'Prototype', 'Checks', 'Demo'],
     outcome: [
       'The administrator-controlled portal failed 5 of the 10 checks. For example, one administrator could give themselves access to a message.',
-      'Our server refused all five forged or invalid sign-in tokens we tried.',
-      'Not tested yet: the full share, read and withdraw flow with signed-in accounts. The demo accounts could not be enrolled before the deadline.'
+      'In the simulated demo, the chosen researcher could read the message, the other researcher was refused, and access stopped after withdrawal.',
+      'All 29 automated tests passed on the submitted version.',
+      'Not tested yet: the flow with real accounts, and whether real donors and researchers find it useful.'
     ],
     link: { label: 'View the code on GitHub', url: 'https://github.com/dagoathimself/RMT_SGS_ALTERgether_C2' },
     gallery: [
+      { src: 'assets/img/alter-site.webp', alt: 'The prototype website', tone: 'paper' },
       { src: 'assets/img/alter-problem.webp', alt: 'The problem: in a typical portal, whoever runs the server holds the key', tone: 'paper' },
       { src: 'assets/img/alter-flow.webp', alt: 'Design walkthrough: the chosen researcher can read, the other is refused', tone: 'paper' },
       { src: 'assets/img/alter-results.webp', alt: 'What the team had verified by the deadline', tone: 'paper' }

@@ -408,6 +408,8 @@ body::after {
 .cert__t { margin: 16px 0 4px; font-size: 19px; font-weight: 600; line-height: 1.25; }
 .ev, .cert__v { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 3px; }
 .ev:hover, .cert__v:hover { text-decoration-thickness: 2px; }
+.facts--needs div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.facts--needs dt { color: var(--ink); font-weight: 500; }
 .goal { scroll-margin-top: 90px; margin-top: clamp(48px, 8vh, 96px); }
 .goal .h3 { margin-bottom: 22px; }
 .goal .facts div { grid-template-columns: 150px minmax(0, 1fr); }
@@ -564,6 +566,7 @@ details p { padding: 0 0 22px; max-width: 64ch; color: var(--ink-2); }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .certs { grid-template-columns: 1fr; }
+  .facts--needs div { grid-template-columns: 1fr; gap: 4px; }
   .goal .facts div { grid-template-columns: 1fr; gap: 4px; }
   .bring__grid { grid-template-columns: 1fr; text-align: left; }
   .bring__col--ba { text-align: left; justify-items: start; }

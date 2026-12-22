@@ -445,6 +445,8 @@ void main(){
           <figure class="cover"><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" decoding="async"></figure>
           <div class="split" style="margin-top:clamp(56px,9vh,110px)"><h2 class="split__label">What it is</h2><p class="prose prose--lg">${esc(p.what)}</p></div>
           ${p.problem ? `<div class="split"><h2 class="split__label">Business problem</h2><p class="prose">${esc(p.problem)}</p></div>` : ''}
+          ${p.needs ? `<div class="split"><h2 class="split__label">User needs</h2><dl class="facts facts--needs">${p.needs.map(([n, r]) => `<div><dt>${esc(n)}</dt><dd>${esc(r)}</dd></div>`).join('')}</dl></div>` : ''}
+          ${p.mine ? `<div class="split"><h2 class="split__label">My part</h2><ul class="bullets">${p.mine.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
           <div class="split"><h2 class="split__label">${p.team ? 'What we did' : 'What I did'}</h2><ul class="bullets">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
           ${p.outcome ? `<div class="split"><h2 class="split__label">Result</h2><ul class="bullets">${p.outcome.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
           <div class="split"><h2 class="split__label">How it came together</h2><ol class="seq">${p.steps.map((s, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><b>${esc(s)}</b></li>`).join('')}</ol></div>
