@@ -16,7 +16,7 @@ Website tĩnh, HTML + CSS + JavaScript thuần, không framework, không build. 
 
 Thêm một tranh = thêm một dòng vào `LC.gallery` (`illustration` hoặc `design`) và hai file ảnh trong `assets/img/art` (`ten.webp`, `ten-s.webp`).
 
-Thêm một use case = thêm một object vào `LC.projects`. Trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
+Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt màu riêng cho trang của dự án đó (bỏ `theme` thì trang giữ màu rêu). Trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
 
 ## Trang
 

@@ -112,6 +112,16 @@
      Moss water: one WebGL canvas behind the page. It only renders
      while a [data-fluid] section is on screen. Pointer stirs it.
      ================================================================= */
+  const theme = $('[data-project]') ? (D.projects.find(p => p.slug === decodeURIComponent(location.hash.slice(1))) || {}).theme : null;
+  if (theme) {
+    const set = (k, v) => root.style.setProperty(k, v);
+    root.classList.add('themed');
+    set('--moss', theme.bg); set('--paper', theme.card); set('--paper-0', theme.card + '00'); set('--paper-2', theme.tile);
+    set('--ink', theme.ink); set('--ink-2', theme.soft); set('--line', theme.ink + '26'); set('--line-l', theme.ink + '2E');
+    set('--blue', theme.accent); set('--blue-ink', theme.accent);
+    theme.wash.forEach((c, i) => set(`--c${i + 1}`, c));
+    $('meta[name="theme-color"]')?.setAttribute('content', theme.bg);
+  }
   (function water() {
     const zones = $$('[data-fluid]');
     if (!zones.length) return;
@@ -122,7 +132,7 @@
     if (!gl) { cv.remove(); root.classList.add('no-gl'); return; }
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     const FS = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float e;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float e;uniform float z;uniform vec3 b;uniform vec3 w[4];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
@@ -139,6 +149,13 @@ void main(){
  c=mix(c,mist,smoothstep(.58,.92,f)*.6*clamp(length(q)*1.1,0.,1.));
  c+=vec3(.12,.42,1.)*smoothstep(.74,.98,f)*s.y*.32;
  c*=1.-.22*length(uv-vec2(.5,.5));
+ if(z>.5){
+  vec2 g=p/1.35+(q-.5)*.35;float o=max(1.,.8/k);
+  c=mix(b,w[0],.46*exp(-6.*o*dot(g-vec2(k*.95+.06*sin(T*5.),.80),g-vec2(k*.95+.06*sin(T*5.),.80))));
+  c=mix(c,w[1],.34*exp(-6.*o*dot(g-vec2(k*.10,.12+.06*cos(T*4.)),g-vec2(k*.10,.12+.06*cos(T*4.)))));
+  c=mix(c,w[2],.30*exp(-7.*o*dot(g-vec2(k*.28+.05*cos(T*4.),1.0),g-vec2(k*.28+.05*cos(T*4.),1.0))));
+  c=mix(c,w[3],.26*exp(-7.*o*dot(g-vec2(k*.80,.02+.06*sin(T*6.)),g-vec2(k*.80,.02+.06*sin(T*6.)))));
+ }
  gl_FragColor=vec4(c,1.);}`;
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram();
@@ -150,6 +167,10 @@ void main(){
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = n => gl.getUniformLocation(pr, n);
     const uR = U('r'), uT = U('t'), uM = U('m'), uE = U('e');
+    if (theme) {
+      const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+      gl.uniform1f(U('z'), 1); gl.uniform3fv(U('b'), rgb(theme.bg)); gl.uniform3fv(U('w'), theme.wash.flatMap(rgb));
+    }
     const S = innerWidth > 1400 ? .42 : .5;
     let W = 0, H = 0;
     const size = () => { W = Math.max(2, Math.round(innerWidth * S)); H = Math.max(2, Math.round(innerHeight * S)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); };

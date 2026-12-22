@@ -437,6 +437,25 @@ body::after {
 .case__card h2 { font-size: 14px; color: var(--ink-2); margin-bottom: 18px; }
 @media (max-height: 640px) and (min-width: 901px) { .case__side { position: static; } }
 
+.case .case__card .pill__txt { background: var(--paper-2); color: var(--ink); }
+.case .case__card .pill__dot { background: var(--ink); color: var(--paper); }
+
+/* a project with its own theme (see theme in js/data.js): light page, dark text */
+.themed .water, .themed .top, .themed .menu, .themed .foot__mark, .themed .crumb a:hover { color: var(--ink); }
+.themed .crumb, .themed .case__meta dt, .themed .water .muted, .themed .menu__side h2,
+.themed .foot__row > span:first-child, .themed .foot__col h2, .themed .foot__base { color: var(--ink-2); }
+.themed .foot__top i { border-color: var(--line-l); }
+.themed .foot__top:hover i { color: #fff; }
+.themed .water .pill__txt { background: var(--paper); color: var(--ink); }
+.themed .water .pill__dot { background: var(--ink); color: var(--paper); }
+.themed .water .mini { border-color: var(--ink-2); }
+.themed .water .mini:hover, .themed .water .mini:focus-visible { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.themed .seq li { border-top: 5px solid var(--c1); }
+.themed .seq li:nth-child(4n+2) { border-color: var(--c2); }
+.themed .seq li:nth-child(4n+3) { border-color: var(--c3); }
+.themed .seq li:nth-child(4n) { border-color: var(--c4); }
+.themed.no-gl body { background: var(--moss); }
+
 .next { display: block; padding: clamp(50px, 9vh, 100px) var(--pad); border-top: 1px solid var(--line); }
 .next__t { font-size: clamp(44px, 8.5vw, 150px); font-weight: 600; font-stretch: 112%; line-height: .85; letter-spacing: -.035em; text-transform: uppercase; transition: color .35s, transform .7s var(--ease); }
 .next:hover .next__t, .next:focus-visible .next__t { color: var(--blue-ink); transform: translateX(18px); }

@@ -61,6 +61,11 @@ LC.projects = [
     featured: true,
     team: true, // "What we did" instead of "What I did"
     cover: 'assets/img/alter-cover.webp',
+    // colours of this project's page, taken from its logo; leave theme out to keep the moss look
+    theme: {
+      bg: '#FAF0E8', card: '#FFFAF5', tile: '#F5E6DA', ink: '#2A231C', soft: '#54493D', accent: '#00745A',
+      wash: ['#F6C000', '#008A6C', '#EA6018', '#E40036'] // four brand colours
+    },
     summary: 'A portal for donating scam messages to one named researcher, and taking that access back at any time.',
     role: 'User needs analysis and solution brainstorming, in a team of four',
     tools: 'Next.js, TideCloak, TypeScript',
