@@ -16,7 +16,7 @@ LC.contact = {
 };
 
 LC.paths = {
-  art: { name: 'Illustrator', href: 'illustrator.html', label: 'Illustration & commissions' },
+  art: { name: 'Illustrator', href: 'illustrator.html', label: 'Illustration' },
   ba:  { name: 'Business Analyst', href: 'business-analyst.html', label: 'IT use cases' }
 };
 
@@ -110,7 +110,6 @@ LC.projects = [
 LC.services = [
   { path: 'art', name: 'Character illustration', img: 'assets/img/cover-portrait.webp', desc: 'Portraits and busts of your character, painted with soft light and clean lines.' },
   { path: 'art', name: 'Character design', img: 'assets/img/cover-sketches.webp', desc: 'Turning a description into a character with a silhouette people remember.' },
-  { path: 'art', name: 'Art commissions', img: 'assets/img/hero-portrait.webp', desc: 'Personal pieces of your OC, persona or favourite character, from sketch to full colour.' },
   { path: 'art', name: 'Chibi and stickers', img: 'assets/img/cover-sketch-art.webp', desc: 'Small, expressive versions of your character for emotes, stickers and merch.' },
   { path: 'ba', name: 'Requirements analysis', img: 'assets/img/ba-dashboard.svg', desc: 'Finding out what people actually need and writing it down so it can be built.' },
   { path: 'ba', name: 'Use-case modelling', img: 'assets/img/ba-usecase.svg', desc: 'Who uses the system, what they do with it, and where its edges are.' },
