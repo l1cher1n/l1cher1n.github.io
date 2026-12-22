@@ -151,7 +151,9 @@ void main(){
  vec3 deep=vec3(.155,.17,.13),moss=vec3(.224,.239,.196),mist=vec3(.50,.52,.41);
  vec3 c=mix(deep,moss,smoothstep(.25,.6,f));
  c=mix(c,mist,smoothstep(.58,.92,f)*.6*clamp(length(q)*1.1,0.,1.));
- c+=vec3(.12,.42,1.)*smoothstep(.74,.98,f)*s.y*.32;
+ vec3 blue=vec3(.09,.38,.90);float nw=clamp(1.-k,0.,.6);
+ c=mix(c,blue,smoothstep(.40-.2*nw,.74-.2*nw,f)*smoothstep(.30-.25*nw,.62-.25*nw,q.y)*.88);
+ c=mix(c,blue,clamp(a*.55,0.,.55)*smoothstep(.25,.70,f));
  c*=1.-.22*length(uv-vec2(.5,.5));
  if(z>.5){
   vec2 g=p/1.35+(q-.5)*.35;float o=max(1.,.8/k);
