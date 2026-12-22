@@ -135,6 +135,48 @@ LC.projects = [
       { src: 'assets/img/alter-flow.webp', alt: 'Design walkthrough: the chosen researcher can read, the other is refused', tone: 'paper' },
       { src: 'assets/img/alter-results.webp', alt: 'What the team had verified by the deadline', tone: 'paper' }
     ]
+  },
+  {
+    slug: 'sop-companion',
+    title: 'SOP companion',
+    path: 'ba',
+    category: 'User needs research',
+    year: '2026',
+    status: 'Concept and prototype',
+    featured: false,
+    team: true,
+    cover: 'assets/img/sop-cover.webp',
+    summary: 'Research and a prototype for helping adults with dyspraxia return to a work procedure after an interruption.',
+    role: 'Helped write the user needs report',
+    tools: 'Desk research, web prototype',
+    format: '8-page report and a prototype with made-up data, for the RMIT ADC Hackathon (September 2026)',
+    mine: ['Helped write the report on user needs, existing products and design requirements.'],
+    problem: 'Dyspraxia, also called developmental coordination disorder (DCD), can affect planning, memory and keeping track of a task. Many jobs rely on standard operating procedures (SOPs) with several steps and conditions. After an interruption, it can be hard to work out which step was finished and what still needs a decision.',
+    needs: [
+      ['As an employee, I want to see where I stopped.', 'A “Welcome back” screen shows the finished steps, the open question and the next action.'],
+      ['As an employee, I want to deal with one thing at a time.', 'A focus view shows a single step, with an optional overview.'],
+      ['As an employee, I want to check the original rule.', 'Every step links to its place in the approved SOP.'],
+      ['As an employee, I want my difficulties kept private.', 'Pauses and use of accessibility features stay private by default, and no diagnosis is asked for.'],
+      ['As a procedure owner, I want to approve what staff see.', 'AI only drafts the steps. A person reviews them before anyone uses them.']
+    ],
+    what: 'A concept for a website that turns an approved work procedure into clear steps and keeps your place when you are interrupted. Its prototype also used the name ALTERgether, but it is a separate product from the scam message portal.',
+    did: [
+      'Reviewed published research on dyspraxia, work and interruptions.',
+      'Compared existing tools, including Process Street, Scribe, Tango, Goblin Tools and Tiimo.',
+      'Set out the information each step needs, the main workflow and the accessibility requirements.',
+      'Limited the prototype to one procedure and one interruption.',
+      'Planned interviews and a test comparing the original SOP with the prototype.'
+    ],
+    steps: ['Evidence', 'Existing tools', 'Requirements', 'Prototype', 'Test plan'],
+    outcome: [
+      'Existing products already turn documents into checklists, so the report narrowed the idea to returning after an interruption, accessibility and privacy.',
+      'The report recommended a small round of user research before any full development.',
+      'Not proven yet: how often interrupted SOPs cause problems for adults with dyspraxia. The research found was related, not direct.'
+    ],
+    gallery: [
+      { src: 'assets/img/sop-home.webp', alt: 'The prototype home page', tone: 'paper' },
+      { src: 'assets/img/sop-resume.webp', alt: 'The “Welcome back” screen after an interruption', tone: 'paper' }
+    ]
   }
 ];
 
