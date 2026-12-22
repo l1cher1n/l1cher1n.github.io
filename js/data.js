@@ -99,7 +99,7 @@ LC.projects = [
     team: true, // "What we did" instead of "What I did"
     cover: 'assets/img/alter-cover.webp',
     summary: 'A portal for donating scam messages to one named researcher, and taking that access back at any time.',
-    role: 'Member of a four-person team',
+    role: 'Requirements analysis, in a team of four',
     tools: 'Next.js, TideCloak, TypeScript',
     format: 'Local prototype with synthetic data, RMIT Hackathon 2026 (22–23 October)',
     problem: 'Researchers need real scam messages, and Vietnamese and mixed Vietnamese–English examples are scarce. A forwarded scam often contains the donor’s bank details, phone number or a friend’s name. In a typical portal, whoever runs the server holds the key, so donors have to trust every administrator.',
