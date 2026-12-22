@@ -89,6 +89,10 @@
   menu.addEventListener('click', e => { if (e.target.closest('a')) root.classList.remove('menu-open'); });
   onScroll(y => root.classList.toggle('is-scrolled', y > innerHeight * .55));
 
+  // arriving on a link to one item (about.html#cert-rmit): go straight there, no long smooth scroll
+  const jump = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && scrollY < 5) el.scrollIntoView({ behavior: 'instant' }); };
+  if (document.readyState === 'complete') jump(); else addEventListener('load', jump, { once: true });
+
   // copy buttons
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]'); if (!b) return;

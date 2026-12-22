@@ -9,7 +9,7 @@ Website tĩnh, HTML + CSS + JavaScript thuần, không framework, không build. 
 | Dự án, mô tả "What it is / What I did", ảnh bìa | `js/data.js` → `LC.projects` |
 | Danh sách dịch vụ (vòng tròn "What I bring", trang Services, 2 trang path) | `js/data.js` → `LC.services` |
 | 4 bước quy trình | `js/data.js` → `LC.process` |
-| Chứng chỉ, minh chứng cho 5 mục tiêu học tập | `learning.html` (ảnh trong `assets/img/evidence/`) |
+| Chứng chỉ: `about.html`. Minh chứng cho 5 mục tiêu học tập | `learning.html` (ảnh trong `assets/img/evidence/`) |
 | Facebook / LinkedIn / GitHub / TikTok / Email | `js/data.js` → `LC.contact` (để `url: ''` thì hiện "coming soon") |
 | Giá commission, điều khoản, FAQ | `commission.html` |
 | Màu, font, bố cục | `css/style.css` (biến màu ở đầu file) |
@@ -25,7 +25,7 @@ Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt mà
 - `projects.html` — chỉ chuyển hướng link cũ sang `illustrator.html` hoặc `business-analyst.html`
 - `project.html#<slug>` — chi tiết từng dự án
 - `commission.html` — art commission
-- `learning.html` — chứng chỉ và minh chứng theo Professional Learning Plan
+- `learning.html` — minh chứng theo Professional Learning Plan
 - `about.html`, `services.html` — còn phần, ghi "update coming soon"
 - `404.html`
 
