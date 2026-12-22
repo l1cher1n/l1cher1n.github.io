@@ -50,8 +50,8 @@
         ${contactRow('facebook', 'Facebook')}${contactRow('linkedin', 'LinkedIn')}${contactRow('github', 'GitHub')}${contactRow('tiktok', 'TikTok')}${contactRow('email', 'Email')}
       </ul>
       <nav class="foot__cols" aria-label="Footer">
-        <div class="foot__col"><h2>Knowing about me</h2><ul>${link('index.html', 'Home')}${link('about.html', 'About')}${link('learning.html', 'Learning')}${link('services.html', 'Services')}</ul></div>
-        <div class="foot__col"><h2>Knowing the projects</h2><ul>${link('illustrator.html', 'Illustrator')}${link('business-analyst.html', 'Business analyst')}${link('commission.html', 'Art commission')}</ul></div>
+        <div class="foot__col"><h2>Knowing about me</h2><ul>${link('index.html', 'Home')}${link('about.html', 'About')}${link('services.html', 'Services')}</ul></div>
+        <div class="foot__col"><h2>Knowing the projects</h2><ul>${link('illustrator.html', 'Illustrator')}${link('business-analyst.html', 'Business analyst')}</ul></div>
         <div class="foot__col"><h2>Utility</h2><ul>${link('404.html', '404')}<li class="off">Style guide (soon)</li><li class="off">Tiếng Việt (soon)</li></ul></div>
         <div class="foot__col"><h2>Connect the mind</h2><ul>${social('facebook', 'Facebook')}${social('linkedin', 'LinkedIn')}${social('github', 'GitHub')}${social('tiktok', 'TikTok')}</ul></div>
         <div class="foot__col"><a class="foot__top" href="#top">Back to top <i>${UP}</i></a></div>
@@ -66,7 +66,7 @@
     <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="label">Menu</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
     <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
       <nav class="menu__main" aria-label="Main">
-        <a href="index.html"${cur('index.html')}>Home/</a><a href="about.html"${cur('about.html')}>About/</a><a href="learning.html"${cur('learning.html')}>Learning/</a><a href="services.html"${cur('services.html')}>Services/</a><a href="illustrator.html"${cur('illustrator.html')}>Illustrator/</a><a href="business-analyst.html"${cur('business-analyst.html')}>Analyst/</a><a href="commission.html"${cur('commission.html')}>Commission/</a>
+        <a href="index.html"${cur('index.html')}>Home/</a><a href="about.html"${cur('about.html')}>About/</a><a href="services.html"${cur('services.html')}>Services/</a><a href="illustrator.html"${cur('illustrator.html')}>Illustrator/</a><a href="business-analyst.html"${cur('business-analyst.html')}>Analyst/</a>
       </nav>
       <div class="menu__side">
         <div><h2>Connect the mind</h2>${[['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['tiktok', 'TikTok']].map(([k, n]) => C[k] && C[k].url ? `<a class="u" href="${esc(C[k].url)}" target="_blank" rel="noopener">${n}</a>` : `<span>${n} (soon)</span>`).join('')}</div>
@@ -90,7 +90,9 @@
   onScroll(y => root.classList.toggle('is-scrolled', y > innerHeight * .55));
 
   // arriving on a link to one item (about.html#cert-rmit): go straight there, no long smooth scroll
-  const jump = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el && scrollY < 5) el.scrollIntoView({ behavior: 'instant' }); };
+  const reveal = () => { const el = location.hash && document.getElementById(location.hash.slice(1)); const d = el && el.closest('details'); if (d) d.open = true; return el; };
+  const jump = () => { const y = scrollY, el = reveal(); if (el && y < 5) el.scrollIntoView({ behavior: 'instant' }); };
+  addEventListener('hashchange', reveal);
   if (document.readyState === 'complete') jump(); else addEventListener('load', jump, { once: true });
 
   // copy buttons
@@ -626,26 +628,4 @@ void main(){
     el.innerHTML = P.filter(p => p.path === f).map(p => `
       <li><a class="card" href="${projUrl(p)}"><div class="card__img">${thumb(p)}</div><h3 class="card__t">${esc(p.title)}</h3><p class="card__m">${esc(p.category)}, ${esc(p.year)}${p.draft ? ' (update coming soon)' : ''}</p></a></li>`).join('');
   });
-
-  /* =================================================================
-     COMMISSION: the form builds a message you paste into a DM.
-     ================================================================= */
-  const form = $('#request');
-  if (form) {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const lines = [
-        'Hi Li-Cherin! I would like to request a commission.',
-        `Name: ${d.get('name') || '-'}`, `Contact: ${d.get('contact') || '-'}`, `Type: ${d.get('type')}`,
-        `Characters: ${d.get('chars')}`, `Background: ${d.get('bg')}`, `References: ${d.get('refs') || '-'}`, `Idea: ${d.get('idea') || '-'}`
-      ];
-      const msg = $('.form__msg', form);
-      const done = () => {
-        const fb = C.facebook && C.facebook.url;
-        msg.innerHTML = 'Request copied. Paste it into a message to me' + (fb ? ` on <a class="u" href="${esc(fb)}" target="_blank" rel="noopener">Facebook</a>.` : '.');
-      };
-      (navigator.clipboard ? navigator.clipboard.writeText(lines.join('\n')) : Promise.reject()).then(done, () => { msg.textContent = 'Copy did not work in this browser. Select the text below and copy it yourself.'; msg.insertAdjacentHTML('afterend', `<pre style="white-space:pre-wrap;grid-column:1/-1;font:inherit;font-size:14px">${esc(lines.join('\n'))}</pre>`); });
-    });
-  }
 })();
