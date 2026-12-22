@@ -50,8 +50,8 @@
         ${contactRow('facebook', 'Facebook')}${contactRow('linkedin', 'LinkedIn')}${contactRow('github', 'GitHub')}${contactRow('tiktok', 'TikTok')}${contactRow('email', 'Email')}
       </ul>
       <nav class="foot__cols" aria-label="Footer">
-        <div class="foot__col"><h2>Knowing about me</h2><ul>${link('index.html', 'Home')}${link('about.html', 'About')}${link('learning.html', 'Learning')}${link('services.html', 'Services')}${link('projects.html', 'Projects')}</ul></div>
-        <div class="foot__col"><h2>Knowing the projects</h2><ul>${link('commission.html', 'Art commission')}${link('projects.html#ba', 'IT use cases')}${link('illustrator.html', 'Illustrator path')}${link('business-analyst.html', 'Business analyst path')}</ul></div>
+        <div class="foot__col"><h2>Knowing about me</h2><ul>${link('index.html', 'Home')}${link('about.html', 'About')}${link('learning.html', 'Learning')}${link('services.html', 'Services')}</ul></div>
+        <div class="foot__col"><h2>Knowing the projects</h2><ul>${link('illustrator.html', 'Illustrator')}${link('business-analyst.html', 'Business analyst')}${link('commission.html', 'Art commission')}</ul></div>
         <div class="foot__col"><h2>Utility</h2><ul>${link('404.html', '404')}<li class="off">Style guide (soon)</li><li class="off">Tiếng Việt (soon)</li></ul></div>
         <div class="foot__col"><h2>Connect the mind</h2><ul>${social('facebook', 'Facebook')}${social('linkedin', 'LinkedIn')}${social('github', 'GitHub')}${social('tiktok', 'TikTok')}</ul></div>
         <div class="foot__col"><a class="foot__top" href="#top">Back to top <i>${UP}</i></a></div>
@@ -66,10 +66,9 @@
     <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="label">Menu</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
     <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
       <nav class="menu__main" aria-label="Main">
-        <a href="index.html"${cur('index.html')}>Home/</a><a href="about.html"${cur('about.html')}>About/</a><a href="learning.html"${cur('learning.html')}>Learning/</a><a href="services.html"${cur('services.html')}>Services/</a><a href="projects.html"${cur('projects.html')}>Projects/</a><a href="commission.html"${cur('commission.html')}>Commission/</a>
+        <a href="index.html"${cur('index.html')}>Home/</a><a href="about.html"${cur('about.html')}>About/</a><a href="learning.html"${cur('learning.html')}>Learning/</a><a href="services.html"${cur('services.html')}>Services/</a><a href="illustrator.html"${cur('illustrator.html')}>Illustrator/</a><a href="business-analyst.html"${cur('business-analyst.html')}>Analyst/</a><a href="commission.html"${cur('commission.html')}>Commission/</a>
       </nav>
       <div class="menu__side">
-        <div><h2>Two paths</h2><a class="u" href="illustrator.html">Illustrator</a><a class="u" href="business-analyst.html">Business Analyst</a></div>
         <div><h2>Connect the mind</h2>${[['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['github', 'GitHub'], ['tiktok', 'TikTok']].map(([k, n]) => C[k] && C[k].url ? `<a class="u" href="${esc(C[k].url)}" target="_blank" rel="noopener">${n}</a>` : `<span>${n} (soon)</span>`).join('')}</div>
         <div><h2>Local time, Vietnam</h2><span data-clock style="opacity:1">--:--</span></div>
       </div>
@@ -376,44 +375,9 @@ void main(){
   }
 
   /* =================================================================
-     PROJECTS INDEX
+     PROJECT THUMBNAILS
      ================================================================= */
   const thumb = p => p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">` : `<div class="ph">${DIAL}<span>Coming soon</span></div>`;
-  const plist = $('.plist');
-  if (plist) {
-    const chips = $$('.chip');
-    const counts = { all: P.length, art: P.filter(p => p.path === 'art').length, ba: P.filter(p => p.path === 'ba').length };
-    chips.forEach(c => c.insertAdjacentHTML('beforeend', `<sup>${counts[c.dataset.filter]}</sup>`));
-    const render = f => {
-      const list = P.filter(p => f === 'all' || p.path === f);
-      plist.innerHTML = list.map(p => `
-        <li><a class="prow" href="${projUrl(p)}" data-cover="${esc(p.cover || '')}">
-          <span class="prow__thumb">${thumb(p)}</span>
-          <span class="prow__t">${esc(p.title)}</span>
-          <span class="prow__c">${esc(p.category)}</span>
-          <span class="prow__s">${esc(p.status)}</span>
-          <span class="prow__y">${esc(p.year)}</span>
-        </a></li>`).join('');
-      chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.filter === f));
-    };
-    const fromHash = () => (['art', 'ba'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all');
-    render(fromHash());
-    chips.forEach(c => c.addEventListener('click', () => { history.replaceState(null, '', c.dataset.filter === 'all' ? location.pathname : '#' + c.dataset.filter); render(c.dataset.filter); }));
-    addEventListener('hashchange', () => render(fromHash()));
-    // floating preview
-    if (FINE) {
-      const pv = document.createElement('div'); pv.className = 'preview'; pv.setAttribute('aria-hidden', 'true'); document.body.append(pv);
-      let px = 0, py = 0, vx = 0, vy = 0, rq = 0;
-      const mv = () => { vx += (px - vx) * .18; vy += (py - vy) * .18; pv.style.transform = `translate3d(${vx + 24}px,${vy - 120}px,0)`; rq = Math.abs(px - vx) + Math.abs(py - vy) > .5 ? requestAnimationFrame(mv) : 0; };
-      plist.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!rq) rq = requestAnimationFrame(mv); });
-      plist.addEventListener('pointerover', e => {
-        const a = e.target.closest('.prow'); if (!a) return;
-        const p = P.find(x => projUrl(x) === a.getAttribute('href'));
-        pv.innerHTML = p ? thumb(p) : ''; pv.classList.add('on');
-      });
-      plist.addEventListener('pointerleave', () => pv.classList.remove('on'));
-    }
-  }
 
   /* =================================================================
      PROJECT DETAIL (project.html?p=slug)
@@ -428,14 +392,16 @@ void main(){
     if (!p) {
       title.dataset.text = 'Not found/';
       $('.phero__lede').textContent = 'This project does not exist, or its link has changed. Pick one from the list instead.';
-      pd.innerHTML = `<div class="placeholder"><a class="pill" href="projects.html"><span class="pill__txt">See all projects</span><i class="pill__dot">${ARROW}</i></a></div>`;
+      pd.innerHTML = `<div class="placeholder"><a class="pill" href="index.html#paths"><span class="pill__txt">Pick a path</span><i class="pill__dot">${ARROW}</i></a></div>`;
     } else {
       document.title = `${p.title} — Li-Cherin`;
       title.dataset.text = p.title;
-      $('.crumb').innerHTML = `<a class="u" href="projects.html">Projects</a> / <a class="u" href="projects.html#${p.path}">${esc(D.paths[p.path].label)}</a>`;
+      $('.crumb').innerHTML = `<a class="u" href="${D.paths[p.path].href}">${esc(D.paths[p.path].label)}</a>`;
+      $(`.top__nav a[href="${D.paths[p.path].href}"]`)?.setAttribute('aria-current', 'page');
       $('.phero__lede').textContent = p.summary;
       $('.phero__meta').innerHTML = [['Path', pathName(p.path)], ['Type', p.category], ['Year', p.year], ['Status', p.status]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
-      const next = P[(i + 1) % P.length];
+      const same = P.filter(x => x.path === p.path); // art and analyst stay separate
+      const next = same.length > 1 ? same[(same.indexOf(p) + 1) % same.length] : null;
       const draft = p.draft ? `<p class="soon">Update coming soon</p>` : '';
       if (p.placeholder) {
         pd.innerHTML = `<div class="split"><p class="split__label">Status</p><div class="placeholder">${draft}<p class="prose--lg">I’m collecting finished commissions and asking each client before I post their piece here.</p><a class="pill" href="commission.html"><span class="pill__txt">See commission info</span><i class="pill__dot">${ARROW}</i></a></div></div>`;
@@ -454,7 +420,11 @@ void main(){
           <div class="split"><h2 class="split__label">Gallery</h2><div class="gallery">${(p.gallery || []).map(g => `<figure class="tone-${g.tone || 'paper'}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><figcaption>${esc(g.alt)}</figcaption></figure>`).join('')}</div></div>`;
       }
       const nx = $('.next');
-      if (nx) { nx.href = projUrl(next); $('.next__t', nx).textContent = next.title; }
+      if (nx) {
+        nx.href = next ? projUrl(next) : D.paths[p.path].href;
+        $('.next__t', nx).textContent = next ? next.title : D.paths[p.path].name;
+        if (!next) $('.label', nx).textContent = 'Back to';
+      }
     }
   }
 

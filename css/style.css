@@ -433,23 +433,6 @@ body::after {
 .next__t { font-size: clamp(44px, 8.5vw, 150px); font-weight: 600; font-stretch: 112%; line-height: .85; letter-spacing: -.035em; text-transform: uppercase; transition: color .35s, transform .7s var(--ease); }
 .next:hover .next__t, .next:focus-visible .next__t { color: var(--blue-ink); transform: translateX(18px); }
 
-/* ---------- projects index ---------- */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 30px 0 36px; }
-.chip { padding: 11px 18px; border-radius: 99px; border: 1px solid var(--line); font-size: 12px; font-weight: 500; font-stretch: 110%; text-transform: uppercase; letter-spacing: .04em; transition: background .3s, color .3s, border-color .3s; }
-.chip:hover { border-color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.chip sup { font-size: 10px; margin-left: 4px; opacity: .6; }
-.plist li { border-top: 1px solid var(--line); }
-.plist li:last-child { border-bottom: 1px solid var(--line); }
-.prow { display: grid; grid-template-columns: minmax(0, 1fr) 210px 130px 60px; align-items: center; gap: 24px; padding: 22px 0; }
-.prow__t { font-size: clamp(28px, 4.2vw, 68px); font-weight: 520; font-stretch: 110%; line-height: .92; letter-spacing: -.02em; text-transform: uppercase; transition: transform .6s var(--ease), color .3s; }
-.prow:hover .prow__t, .prow:focus-visible .prow__t { transform: translateX(16px); color: var(--blue-ink); }
-.prow__c, .prow__s { font-size: 14px; color: var(--ink-2); }
-.prow__y { text-align: right; font-variant-numeric: tabular-nums; font-size: 14px; }
-.prow__thumb { display: none; }
-.preview { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(240px, 24vw, 380px); aspect-ratio: 16 / 11; pointer-events: none; border-radius: 6px; overflow: hidden; opacity: 0; scale: .85; transition: opacity .3s, scale .5s var(--ease); background: var(--paper-2); }
-.preview.on { opacity: 1; scale: 1; }
-.preview img { width: 100%; height: 100%; object-fit: cover; }
 .ph { display: grid; place-items: center; background: var(--moss); color: var(--paper); text-align: center; padding: 20px; font-size: 14px; position: relative; overflow: hidden; }
 .ph .dial { position: absolute; width: 70%; left: 15%; top: 50%; translate: 0 -50%; opacity: .5; }
 .ph span { position: relative; }
@@ -458,6 +441,7 @@ body::after {
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
 .card { display: grid; gap: 14px; }
 .card__img { aspect-ratio: 16 / 11; border-radius: 6px; overflow: hidden; background: var(--paper-2); }
+.card__img .ph { height: 100%; }
 .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 .card:hover .card__img img { transform: scale(1.04); }
 .card__t { font-size: clamp(22px, 2vw, 30px); font-weight: 520; font-stretch: 110%; text-transform: uppercase; line-height: 1; }
@@ -465,6 +449,7 @@ body::after {
 
 /* path hero */
 .pathhero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
+.pathhero .phero__title { font-size: min(9.2vw, 172px); }
 .pathhero__fig { width: clamp(150px, 19vw, 300px); }
 .pathhero__fig .sketch { --c: var(--paper); }
 .offer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0; border-top: 1px solid var(--line); }
@@ -551,16 +536,12 @@ details p { padding: 0 0 22px; max-width: 64ch; color: var(--ink-2); }
   .work__hint { display: none; }
   .work__tab b { display: none; }
   .split { grid-template-columns: 1fr; }
-  .prow { grid-template-columns: 84px minmax(0, 1fr) 50px; gap: 16px; }
-  .prow__thumb { display: block; aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: var(--paper-2); }
-  .prow__thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .prow__c, .prow__s { display: none; }
-  .preview { display: none; }
   .doors { flex-direction: column; min-height: 0; }
   .door { min-height: 360px; }
   .door:hover { flex-grow: 1; }
   .twocol, .form { grid-template-columns: 1fr; }
   .pathhero { grid-template-columns: 1fr; }
+  .pathhero .phero__title { font-size: 11vw; }
   .pathhero__fig { width: 150px; order: -1; }
 }
 @media (max-width: 640px) {

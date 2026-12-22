@@ -14,13 +14,13 @@ Website tĩnh, HTML + CSS + JavaScript thuần, không framework, không build. 
 | Giá commission, điều khoản, FAQ | `commission.html` |
 | Màu, font, bố cục | `css/style.css` (biến màu ở đầu file) |
 
-Thêm một dự án = thêm một object vào `LC.projects`. Trang Projects, trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
+Thêm một dự án = thêm một object vào `LC.projects`. Trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
 
 ## Trang
 
 - `index.html` — trang chủ
 - `illustrator.html`, `business-analyst.html` — 2 path
-- `projects.html` — tổng hợp dự án, lọc theo path
+- `projects.html` — chỉ chuyển hướng link cũ sang `illustrator.html` hoặc `business-analyst.html`
 - `project.html#<slug>` — chi tiết từng dự án
 - `commission.html` — art commission
 - `learning.html` — chứng chỉ và minh chứng theo Professional Learning Plan
