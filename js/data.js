@@ -89,80 +89,41 @@ LC.projects = [
     placeholder: true
   },
   {
-    slug: 'clinic-booking',
-    title: 'Clinic booking system',
+    slug: 'altergether',
+    title: 'ALTERgether',
     path: 'ba',
-    category: 'IT use case',
+    category: 'Hackathon prototype',
     year: '2026',
-    status: 'Sample case',
+    status: 'Prototype',
     featured: true,
-    cover: 'assets/img/ba-usecase.svg',
-    summary: 'A use-case model and user stories for online appointment booking at a small clinic.',
-    role: 'Business analyst',
-    tools: 'Use-case diagram, user stories, MoSCoW',
-    format: 'Requirements pack',
-    what: 'The clinic took every booking by phone, so the front desk spent mornings on hold instead of with patients. The goal was to let patients book, reschedule and get reminders online without making reception’s day harder.',
+    team: true, // "What we did" instead of "What I did"
+    cover: 'assets/img/alter-cover.webp',
+    summary: 'A portal for donating scam messages to one named researcher, and taking that access back at any time.',
+    role: 'Member of a four-person team',
+    tools: 'Next.js, TideCloak, TypeScript',
+    format: 'Local prototype with synthetic data, RMIT Hackathon 2026 (22–23 October)',
+    problem: 'Researchers need real scam messages, and Vietnamese and mixed Vietnamese–English examples are scarce. A forwarded scam often contains the donor’s bank details, phone number or a friend’s name. In a typical portal, whoever runs the server holds the key, so donors have to trust every administrator.',
+    what: 'A consent-based portal. Each donation is one decision: one message, one named researcher, one stated purpose, and the donor can withdraw it.',
     did: [
-      'Mapped everyone who touches a booking: patient, receptionist and doctor.',
-      'Drew the use-case diagram and agreed the system boundary with the team.',
-      'Wrote user stories with acceptance criteria for the booking flow.',
-      'Listed the edge cases: double bookings, late cancellations and walk-ins.',
-      'Prioritised the backlog with MoSCoW so the first release stayed small.'
+      'Defined the three roles in the demo: a participant who donates, a researcher who is chosen, and a researcher who is not.',
+      'Designed the flow so that a message is encrypted in the donor’s browser and the server stores only the encrypted text.',
+      'Added a step where the donor confirms the researcher’s key fingerprint before sharing.',
+      'Built a local prototype with TideCloak sign-in and six synthetic messages.',
+      'Ran a typical administrator-controlled portal through 10 checks, to show where it fails donors.',
+      'Wrote down the known limits, including what withdrawal cannot undo.'
     ],
-    steps: ['Interview', 'Model', 'Specify', 'Validate'],
-    result: 'A first-release scope the developers could estimate in one session.',
-    draft: true,
-    gallery: [{ src: 'assets/img/ba-usecase.svg', alt: 'Use-case diagram for the booking system', tone: 'paper' }]
-  },
-  {
-    slug: 'onboarding-map',
-    title: 'Customer onboarding map',
-    path: 'ba',
-    category: 'IT use case',
-    year: '2026',
-    status: 'Sample case',
-    featured: true,
-    cover: 'assets/img/ba-process.svg',
-    summary: 'An as-is process map across customer, sales and operations, with the bottleneck marked for removal.',
-    role: 'Business analyst',
-    tools: 'BPMN swimlanes, process walkthroughs',
-    format: 'As-is and to-be process maps',
-    what: 'New customers waited days between signing up and getting an account. Everyone had a theory about why. The map was there to replace theories with the actual steps.',
-    did: [
-      'Walked through the process with each team to capture the real steps, not the documented ones.',
-      'Modelled the as-is process as a BPMN swimlane.',
-      'Found a manual re-entry step between sales and operations.',
-      'Proposed a to-be flow with one shared intake form.'
+    steps: ['Problem', 'Trust model', 'Prototype', 'Checks', 'Demo'],
+    outcome: [
+      'The administrator-controlled portal failed 5 of the 10 checks. For example, one administrator could give themselves access to a message.',
+      'Our server refused all five forged or invalid sign-in tokens we tried.',
+      'Not tested yet: the full share, read and withdraw flow with signed-in accounts. The demo accounts could not be enrolled before the deadline.'
     ],
-    steps: ['Walkthrough', 'As-is map', 'Find the gap', 'To-be map'],
-    result: 'One shared intake form instead of two copies of the same data.',
-    draft: true,
-    gallery: [{ src: 'assets/img/ba-process.svg', alt: 'Swimlane process map', tone: 'moss' }]
-  },
-  {
-    slug: 'inventory-dashboard',
-    title: 'Inventory dashboard',
-    path: 'ba',
-    category: 'IT use case',
-    year: '2026',
-    status: 'Sample case',
-    featured: false,
-    cover: 'assets/img/ba-dashboard.svg',
-    summary: 'Requirements and a wireframe for a stock dashboard that warns buyers before shelves run empty.',
-    role: 'Business analyst',
-    tools: 'Requirements list, low-fidelity wireframe',
-    format: 'Requirements and wireframe',
-    what: 'Buyers checked three spreadsheets every morning to decide what to reorder. The dashboard needed to answer their questions on one screen.',
-    did: [
-      'Collected the questions buyers ask every morning.',
-      'Turned them into numbered requirements, REQ-01 to REQ-12.',
-      'Sketched a low-fidelity wireframe and checked the layout with users.',
-      'Defined the data source and refresh rule for every metric.'
-    ],
-    steps: ['Questions', 'Requirements', 'Wireframe', 'Data rules'],
-    result: 'A spec the data team could build without a second round of questions.',
-    draft: true,
-    gallery: [{ src: 'assets/img/ba-dashboard.svg', alt: 'Dashboard wireframe with a requirement note', tone: 'paper' }]
+    link: { label: 'View the code on GitHub', url: 'https://github.com/dagoathimself/RMT_SGS_ALTERgether_C2' },
+    gallery: [
+      { src: 'assets/img/alter-problem.webp', alt: 'The problem: in a typical portal, whoever runs the server holds the key', tone: 'paper' },
+      { src: 'assets/img/alter-flow.webp', alt: 'Design walkthrough: the chosen researcher can read, the other is refused', tone: 'paper' },
+      { src: 'assets/img/alter-results.webp', alt: 'What the team had verified by the deadline', tone: 'paper' }
+    ]
   }
 ];
 

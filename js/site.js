@@ -309,7 +309,7 @@ void main(){
     const pad = i => String(i + 1).padStart(2, '0');
     $('.work__texts', work).innerHTML = items.map((p, i) => `
       <article class="work__text" data-i="${i}" aria-hidden="true">
-        <h3 class="work__title">${esc(p.title)}</h3>
+        <h3 class="work__title${p.title.split(' ').some(w => w.length > 9) ? ' work__title--long' : ''}">${esc(p.title)}</h3>
         <p class="work__meta label">${esc(pathName(p.path))} / ${esc(p.category)}</p>
         <p>${esc(p.summary)}</p>
         <a class="work__link pill" href="${projUrl(p)}" tabindex="-1"><span class="pill__txt">View case study</span><i class="pill__dot">${ARROW}</i></a>
@@ -436,7 +436,7 @@ void main(){
       $('.phero__lede').textContent = p.summary;
       $('.phero__meta').innerHTML = [['Path', pathName(p.path)], ['Type', p.category], ['Year', p.year], ['Status', p.status]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
       const next = P[(i + 1) % P.length];
-      const draft = p.draft ? `<p class="soon">${p.path === 'ba' ? 'Sample case: the full write-up is coming soon' : 'Update coming soon'}</p>` : '';
+      const draft = p.draft ? `<p class="soon">Update coming soon</p>` : '';
       if (p.placeholder) {
         pd.innerHTML = `<div class="split"><p class="split__label">Status</p><div class="placeholder">${draft}<p class="prose--lg">I’m collecting finished commissions and asking each client before I post their piece here.</p><a class="pill" href="commission.html"><span class="pill__txt">See commission info</span><i class="pill__dot">${ARROW}</i></a></div></div>`;
       } else {
@@ -444,9 +444,11 @@ void main(){
           ${draft ? `<div style="margin-bottom:28px">${draft}</div>` : ''}
           <figure class="cover"><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" decoding="async"></figure>
           <div class="split" style="margin-top:clamp(56px,9vh,110px)"><h2 class="split__label">What it is</h2><p class="prose prose--lg">${esc(p.what)}</p></div>
-          <div class="split"><h2 class="split__label">What I did</h2><ul class="bullets">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
+          ${p.problem ? `<div class="split"><h2 class="split__label">Business problem</h2><p class="prose">${esc(p.problem)}</p></div>` : ''}
+          <div class="split"><h2 class="split__label">${p.team ? 'What we did' : 'What I did'}</h2><ul class="bullets">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
+          ${p.outcome ? `<div class="split"><h2 class="split__label">Result</h2><ul class="bullets">${p.outcome.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
           <div class="split"><h2 class="split__label">How it came together</h2><ol class="seq">${p.steps.map((s, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><b>${esc(s)}</b></li>`).join('')}</ol></div>
-          <div class="split"><h2 class="split__label">Details</h2><dl class="facts">${[['Role', p.role], ['Tools', p.tools], ['Format', p.format], ['Result', p.result]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
+          <div class="split"><h2 class="split__label">Details</h2><dl class="facts">${[['Role', p.role], ['Tools', p.tools], ['Format', p.format], ['Result', p.result]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.link ? `<div><dt>Link</dt><dd><a class="ev" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)}<span class="vh"> (opens in a new tab)</span></a></dd></div>` : ''}</dl></div>
           <div class="split"><h2 class="split__label">Gallery</h2><div class="gallery">${(p.gallery || []).map(g => `<figure class="tone-${g.tone || 'paper'}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><figcaption>${esc(g.alt)}</figcaption></figure>`).join('')}</div></div>`;
       }
       const nx = $('.next');
