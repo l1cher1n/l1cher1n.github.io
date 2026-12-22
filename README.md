@@ -14,7 +14,9 @@ Website tĩnh, HTML + CSS + JavaScript thuần, không framework, không build. 
 | Giá commission, điều khoản, FAQ | `commission.html` |
 | Màu, font, bố cục | `css/style.css` (biến màu ở đầu file) |
 
-Thêm một dự án = thêm một object vào `LC.projects`. Trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
+Thêm một tranh = thêm một dòng vào `LC.gallery` (`illustration` hoặc `design`) và hai file ảnh trong `assets/img/art` (`ten.webp`, `ten-s.webp`).
+
+Thêm một use case = thêm một object vào `LC.projects`. Trang chi tiết (`project.html#slug`), trang path và mục Selected work (nếu `featured: true`) tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
 
 ## Trang
 

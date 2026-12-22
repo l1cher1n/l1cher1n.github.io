@@ -1,6 +1,7 @@
 /* ------------------------------------------------------------------
    Li-Cherin portfolio: all editable content lives in this file.
    Add a project = add one object to LC.projects. Pages update themselves.
+   Add a picture = add one line to LC.gallery.
    Anything marked draft: true shows an "update coming soon" note.
 ------------------------------------------------------------------- */
 window.LC = window.LC || {};
@@ -19,75 +20,37 @@ LC.paths = {
   ba:  { name: 'Business Analyst', href: 'business-analyst.html', label: 'IT use cases' }
 };
 
+/* Gallery pictures. Each needs two files in assets/img/art: name.webp (large) and name-s.webp (small).
+   w and h are the size of the large file. Each inner list is one row.
+   The home page shows the first row of "illustration". */
+LC.gallery = {
+  illustration: [
+    [
+      { img: 'lily-swan', w: 1131, h: 1600, alt: 'Character with long silver hair and pink lilies, holding a small white swan' },
+      { img: 'star-light', w: 1600, h: 1600, alt: 'Blue-haired character in a white hat, reaching towards a bright light' },
+      { img: 'window-light', w: 1118, h: 1600, alt: 'Long-haired student brushing their hair beside a sunlit window' },
+      { img: 'ruby-horns', w: 1131, h: 1600, alt: 'Teal-haired character with black horns, gold jewellery and red heart gems' }
+    ],
+    [
+      { img: 'cat-hood', w: 1131, h: 1600, alt: 'Pink-haired character in a lilac cat hood, with a chibi doll on one shoulder' },
+      { img: 'moon-hydrangea', w: 1600, h: 1600, alt: 'Violet-haired character with a gold crescent crown, under a full moon and hydrangeas' },
+      { img: 'blue-flowers', w: 1131, h: 1600, alt: 'Blue-haired character in a beret, holding blue flowers inside an ornate frame' },
+      { img: 'violet-bow', w: 1131, h: 1600, alt: 'Violet-haired elf with red eyes and a large black bow' }
+    ]
+  ],
+  design: [
+    [
+      { img: 'sheet-butterfly', w: 2000, h: 1397, alt: 'Character sheet: pink hair, pearls and butterfly wings, with front view, back view and colour palette' },
+      { img: 'sheet-winter', w: 1131, h: 1600, alt: 'Winter outfit design: violet-haired elf in a white coat with red bows and colour swatches' }
+    ],
+    [
+      { img: 'sheet-gothic', w: 2000, h: 1397, alt: 'Character sheet: pink-haired character in dark gothic clothes, with and without a fur-trimmed coat, and colour palette' },
+      { img: 'sheet-mitsuko', w: 2000, h: 1444, alt: 'Character sheet for Mitsuko: school uniform in colour, blazer version in line art, face sketch and chibi sketch' }
+    ]
+  ]
+};
+
 LC.projects = [
-  {
-    slug: 'chin-on-hands',
-    title: 'Chin on hands',
-    path: 'art',
-    category: 'Character illustration',
-    year: '2026',
-    status: 'Finished',
-    featured: true,
-    cover: 'assets/img/cover-portrait.webp',
-    summary: 'A bust portrait of my persona: olive hair, cat ears, an ahoge that never stays down, and one blue eye next to one amber.',
-    role: 'Character design, line art, colour, rendering',
-    tools: 'Digital painting (tool list coming soon)',
-    format: '2000 × 2000 px',
-    what: 'This is the face I use online and the portrait that opens this site. She rests her chin on her hands and looks straight back at you. I wanted her to feel curious rather than posed, like she is the one sizing up the viewer.',
-    did: [
-      'Designed the persona: olive hair, cat ears with tufts, a hair clip and heterochromia (blue and amber eyes).',
-      'Sketched the pose and reworked the hands until they read as relaxed instead of stiff.',
-      'Inked clean line art with a heavier outer contour so she holds up at small sizes.',
-      'Painted soft cel shading and the blue light catching the top of the hair.',
-      'Painted the sky and clouds for the framed version on this website.'
-    ],
-    steps: ['Sketch', 'Line art', 'Flat colour', 'Rendering', 'Background'],
-    result: 'Used as the hero of this portfolio and as my profile picture.',
-    gallery: [
-      { src: 'assets/img/hero-portrait.webp', alt: 'The framed version with a painted blue sky', tone: 'moss' },
-      { src: 'assets/img/bust.webp', alt: 'The bust on a transparent background', tone: 'paper' }
-    ]
-  },
-  {
-    slug: 'two-paths',
-    title: 'Two paths, one character',
-    path: 'art',
-    category: 'Character design',
-    year: '2026',
-    status: 'In progress',
-    featured: true,
-    cover: 'assets/img/cover-sketches.webp',
-    summary: 'Full-body sketches of the same persona in two outfits: one for the illustrator, one for the business analyst.',
-    role: 'Gesture, pose and costume design',
-    tools: 'Digital sketch',
-    format: 'Two full-body sketches',
-    what: 'Most portfolios pick one identity. Mine has two, so I drew both. On the left she waves with her hair down and a loose ribbon. On the right her hair is up in buns, she holds a pointer and stands like she is about to walk you through a process map.',
-    did: [
-      'Explored gesture first, keeping both poses readable as silhouettes.',
-      'Gave each version its own props: an open hand and ribbon versus a pointer, pencil skirt and heels.',
-      'Kept the face, ears and hair shared so both still read as one person.',
-      'Clean line art and colour are next.'
-    ],
-    steps: ['Gesture', 'Silhouette', 'Costume', 'Line art (next)', 'Colour (next)'],
-    result: 'The sketches now guide visitors to the two sides of this portfolio.',
-    draft: true,
-    gallery: [
-      { src: 'assets/img/cover-sketches.webp', alt: 'Both sketches side by side', tone: 'paper' }
-    ]
-  },
-  {
-    slug: 'commission-samples',
-    title: 'Commission samples',
-    path: 'art',
-    category: 'Art commission',
-    year: '2026',
-    status: 'Collecting',
-    featured: false,
-    cover: '',
-    summary: 'A selection of commissioned pieces, shared with each client’s permission.',
-    draft: true,
-    placeholder: true
-  },
   {
     slug: 'altergether',
     title: 'ALTERgether',

@@ -376,6 +376,41 @@ void main(){
   }
 
   /* =================================================================
+     GALLERY: rows keep each picture's own shape; click to enlarge.
+     ================================================================= */
+  const gals = $$('[data-gallery]');
+  if (gals.length && D.gallery) {
+    const src = (g, small) => `assets/img/art/${g.img}${small ? '-s' : ''}.webp`;
+    document.body.insertAdjacentHTML('beforeend', `
+      <dialog class="lb" aria-label="Enlarged picture">
+        <img class="lb__img" alt="">
+        <div class="lb__bar"><button type="button" class="mini" data-go="-1">Previous</button><span class="lb__n" aria-live="polite"></span><button type="button" class="mini" data-go="1">Next</button><button type="button" class="mini" data-shut>Close</button></div>
+      </dialog>`);
+    const lb = $('.lb'), im = $('.lb__img', lb);
+    let pics = [], at = 0;
+    const show = i => {
+      at = (i + pics.length) % pics.length;
+      im.src = src(pics[at]); im.alt = pics[at].alt;
+      $('.lb__n', lb).textContent = `${at + 1} / ${pics.length}`;
+    };
+    gals.forEach(el => {
+      const rows = (D.gallery[el.dataset.gallery] || []).slice(0, +el.dataset.rows || undefined);
+      const list = rows.flat();
+      el.innerHTML = rows.map(r => `<div class="gal__row">${r.map(g => `<button type="button" class="gal__item" data-i="${list.indexOf(g)}" style="--r:${(g.w / g.h).toFixed(4)}" aria-label="Enlarge: ${esc(g.alt)}"><img src="${src(g, true)}" width="${g.w}" height="${g.h}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
+      el.addEventListener('click', e => {
+        const b = e.target.closest('.gal__item'); if (!b) return;
+        pics = list; show(+b.dataset.i); lb.showModal();
+      });
+    });
+    lb.addEventListener('click', e => {
+      const go = e.target.closest('[data-go]');
+      if (go) show(at + +go.dataset.go);
+      else if (e.target !== im) lb.close();
+    });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  }
+
+  /* =================================================================
      PROJECT THUMBNAILS
      ================================================================= */
   const thumb = p => p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy" decoding="async">` : `<div class="ph">${DIAL}<span>Coming soon</span></div>`;
@@ -389,37 +424,40 @@ void main(){
     addEventListener('hashchange', () => location.reload());
     const i = P.findIndex(p => p.slug === slug);
     const p = P[i];
-    const title = $('.phero__title');
+    const title = $('.case__title');
     if (!p) {
       title.dataset.text = 'Not found/';
-      $('.phero__lede').textContent = 'This project does not exist, or its link has changed. Pick one from the list instead.';
-      pd.innerHTML = `<div class="placeholder"><a class="pill" href="index.html#paths"><span class="pill__txt">Pick a path</span><i class="pill__dot">${ARROW}</i></a></div>`;
+      $('.case__lede').textContent = 'This project does not exist, or its link has changed. Pick one from the list instead.';
+      pd.innerHTML = `<div class="case__card"><a class="pill" href="index.html#paths"><span class="pill__txt">Pick a path</span><i class="pill__dot">${ARROW}</i></a></div>`;
     } else {
+      const path = D.paths[p.path];
       document.title = `${p.title} — Li-Cherin`;
       title.dataset.text = p.title;
-      $('.crumb').innerHTML = `<a class="u" href="${D.paths[p.path].href}">${esc(D.paths[p.path].label)}</a>`;
-      $(`.top__nav a[href="${D.paths[p.path].href}"]`)?.setAttribute('aria-current', 'page');
-      $('.phero__lede').textContent = p.summary;
-      $('.phero__meta').innerHTML = [['Path', pathName(p.path)], ['Type', p.category], ['Year', p.year], ['Status', p.status]].map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+      $('.crumb').innerHTML = `<a class="u" href="${path.href}">Back to ${esc(path.name)}</a>`;
+      $(`.top__nav a[href="${path.href}"]`)?.setAttribute('aria-current', 'page');
       const same = P.filter(x => x.path === p.path); // art and analyst stay separate
       const next = same.length > 1 ? same[(same.indexOf(p) + 1) % same.length] : null;
-      const draft = p.draft ? `<p class="soon">Update coming soon</p>` : '';
-      if (p.placeholder) {
-        pd.innerHTML = `<div class="split"><p class="split__label">Status</p><div class="placeholder">${draft}<p class="prose--lg">I’m collecting finished commissions and asking each client before I post their piece here.</p><a class="pill" href="commission.html"><span class="pill__txt">See commission info</span><i class="pill__dot">${ARROW}</i></a></div></div>`;
-      } else {
-        pd.innerHTML = `
-          ${draft ? `<div style="margin-bottom:28px">${draft}</div>` : ''}
-          <figure class="cover"><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" decoding="async"></figure>
-          <div class="split" style="margin-top:clamp(56px,9vh,110px)"><h2 class="split__label">What it is</h2><p class="prose prose--lg">${esc(p.what)}</p></div>
-          ${p.problem ? `<div class="split"><h2 class="split__label">Business problem</h2><p class="prose">${esc(p.problem)}</p></div>` : ''}
-          ${p.needs ? `<div class="split"><h2 class="split__label">User needs</h2><dl class="facts facts--needs">${p.needs.map(([n, r]) => `<div><dt>${esc(n)}</dt><dd>${esc(r)}</dd></div>`).join('')}</dl></div>` : ''}
-          ${p.mine ? `<div class="split"><h2 class="split__label">My part</h2><ul class="bullets">${p.mine.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-          <div class="split"><h2 class="split__label">${p.team ? 'What we did' : 'What I did'}</h2><ul class="bullets">${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
-          ${p.outcome ? `<div class="split"><h2 class="split__label">Result</h2><ul class="bullets">${p.outcome.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>` : ''}
-          <div class="split"><h2 class="split__label">How it came together</h2><ol class="seq">${p.steps.map((s, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><b>${esc(s)}</b></li>`).join('')}</ol></div>
-          <div class="split"><h2 class="split__label">Details</h2><dl class="facts">${[['Role', p.role], ['Tools', p.tools], ['Format', p.format], ['Result', p.result]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}${p.link ? `<div><dt>Link</dt><dd><a class="ev" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)}<span class="vh"> (opens in a new tab)</span></a></dd></div>` : ''}</dl></div>
-          <div class="split"><h2 class="split__label">Gallery</h2><div class="gallery">${(p.gallery || []).map(g => `<figure class="tone-${g.tone || 'paper'}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" decoding="async"><figcaption>${esc(g.alt)}</figcaption></figure>`).join('')}</div></div>`;
-      }
+
+      // left side: stays in place
+      $('.case__lede').textContent = p.summary;
+      $('.case__meta').innerHTML = [['Role', p.role], ['Type', `${p.category}, ${p.year}`], ['Format', p.format], ['Tools', p.tools]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')
+        + (p.link ? `<div><dt>Link</dt><dd><a class="u" href="${esc(p.link.url)}" target="_blank" rel="noopener">${esc(p.link.label)}<span class="vh"> (opens in a new tab)</span></a></dd></div>` : '');
+
+      // right side: scrolls, with a picture between the text cards
+      const list = a => `<ul class="bullets">${a.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`;
+      const card = (h, body) => `<section class="case__card"><h2>${h}</h2>${body}</section>`;
+      const texts = [
+        card('What it is', `<p class="prose prose--lg">${esc(p.what)}</p>`),
+        p.problem && card('Business problem', `<p class="prose">${esc(p.problem)}</p>`),
+        p.needs && card('User needs', `<dl class="facts facts--needs">${p.needs.map(([n, r]) => `<div><dt>${esc(n)}</dt><dd>${esc(r)}</dd></div>`).join('')}</dl>`),
+        p.mine && card('My part', list(p.mine)),
+        card(p.team ? 'What we did' : 'What I did', list(p.did)),
+        p.outcome && card('Result', list(p.outcome)),
+        card('How it came together', `<ol class="seq">${p.steps.map((x, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><b>${esc(x)}</b></li>`).join('')}</ol>`)
+      ].filter(Boolean);
+      const shots = (p.gallery || []).map(g => `<figure class="case__shot"><img src="${esc(g.src)}" alt="" decoding="async"><figcaption>${esc(g.alt)}</figcaption></figure>`);
+      pd.innerHTML = `${p.draft ? '<p class="soon">Update coming soon</p>' : ''}<figure class="case__shot"><img src="${esc(p.cover)}" alt="${esc(p.title)} cover" decoding="async"></figure>`
+        + texts.map((t, k) => t + (shots[k] || '')).join('') + shots.slice(texts.length).join('');
       const nx = $('.next');
       if (nx) {
         nx.href = next ? projUrl(next) : D.paths[p.path].href;
