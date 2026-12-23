@@ -128,6 +128,13 @@
     theme.wash.forEach((c, i) => set(`--c${i + 1}`, c));
     $('meta[name="theme-color"]')?.setAttribute('content', theme.bg);
   }
+  // lace: runs without a seam along the top of every page, the foot of the hero and the end of the page
+  if (!theme) {
+    const lace = (el, where, cls) => el && el.insertAdjacentHTML(where, `<div class="lace ${cls}" aria-hidden="true"></div>`);
+    lace(document.body, 'afterbegin', 'lace--top');
+    lace($('.hero'), 'beforeend', 'lace--bot');
+    lace($('.foot'), 'beforeend', 'lace--bot');
+  }
   (function water() {
     const zones = $$('[data-fluid]');
     if (!zones.length) return;
@@ -155,12 +162,12 @@ void main(){
  vec2 q=vec2(fbm(p*.9+vec2(0.,T)),fbm(p*.9+vec2(5.2,1.3)-T));
  float f=fbm(p*.8+2.4*q+vec2(1.7,9.2)+.6*T);
  vec2 g0=uv+(q-.5)*.75;
- vec3 rasp=vec3(.89,.27,.50),hot=vec3(.96,.47,.67),orchid=vec3(.95,.63,.78),cream=vec3(1.,.90,.88),glow=vec3(1.,.975,.985);
+ vec3 rasp=vec3(.97,.13,.47),hot=vec3(1.,.33,.62),orchid=vec3(1.,.56,.80),cream=vec3(1.,.64,.62),glow=vec3(1.,.86,.93);
  vec3 c=mix(orchid,hot,smoothstep(.35,.72,f));
  c=mix(c,rasp,smoothstep(.62,1.02,g0.y+(f-.5)*.35)*.92);
  c=mix(c,rasp,smoothstep(.80,1.12,g0.x+(q.y-.5)*.4)*.55);
- c=mix(c,cream,smoothstep(.55,.05,length((g0-vec2(.62,.62))*vec2(1.,1.5)))*.60);
- c=mix(c,glow,smoothstep(.62,.08,length((g0-vec2(.24,.42))*vec2(1.,1.15)))*.95);
+ c=mix(c,cream,smoothstep(.55,.05,length((g0-vec2(.70,.40))*vec2(1.,1.5)))*.70);
+ c=mix(c,glow,smoothstep(.52,.06,length((g0-vec2(.24,.36))*vec2(1.,1.25)))*.90);
  c=mix(c,rasp,clamp(a*.5,0.,.5)*smoothstep(.30,.65,f));
  float fr=mod(floor(t*14.),64.);float gr=g1(gl_FragCoord.xy+fr*vec2(37.,59.));
  float lum=dot(c,vec3(.3,.59,.11));
