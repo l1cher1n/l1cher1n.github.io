@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" font-family="Helvetica Neue, Arial, sans-serif">
-<rect width="1600" height="1100" fill="#393D32"/>
-<g stroke="#8E916F" stroke-width="2" fill="none"><rect x="90" y="140" width="1420" height="820" rx="8"/><path d="M90 413h1420M90 686h1420M250 140v820"/></g>
-<g fill="#C9CBB5" font-size="26"><text x="120" y="285">Customer</text><text x="120" y="558">Sales</text><text x="120" y="831">Operations</text></g>
-<g stroke="#E9EAE3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect width="1600" height="1100" fill="#7A1038"/>
+<g stroke="#C77F9E" stroke-width="2" fill="none"><rect x="90" y="140" width="1420" height="820" rx="8"/><path d="M90 413h1420M90 686h1420M250 140v820"/></g>
+<g fill="#F2BBD0" font-size="26"><text x="120" y="285">Customer</text><text x="120" y="558">Sales</text><text x="120" y="831">Operations</text></g>
+<g stroke="#FCE1EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="320" cy="277" r="26"/>
 <rect x="400" y="232" width="230" height="90" rx="12"/>
 <rect x="700" y="505" width="230" height="90" rx="12"/>
@@ -12,12 +12,12 @@
 <circle cx="1400" cy="277" r="26" stroke-width="7"/>
 <path d="M346 277h50M630 277q40 0 40 140 0 133 26 133M930 550h96M1170 550q60 0 60 140 0 133 6 133M1100 500q0-223-10-178M1355 778q0-270 0-470M1220 277h150" stroke-width="2.5"/>
 </g>
-<rect x="690" y="768" width="250" height="110" rx="12" fill="#2F8CFF"/>
-<path d="M815 595v170" stroke="#2F8CFF" stroke-width="3" stroke-dasharray="10 8"/>
-<g font-size="24" fill="#E9EAE3" text-anchor="middle">
+<rect x="690" y="768" width="250" height="110" rx="12" fill="#F0407F"/>
+<path d="M815 595v170" stroke="#F0407F" stroke-width="3" stroke-dasharray="10 8"/>
+<g font-size="24" fill="#FCE1EB" text-anchor="middle">
 <text x="515" y="284">Submit request</text><text x="815" y="557">Qualify lead</text><text x="1100" y="640" font-size="21">Complete?</text>
 <text x="1355" y="830">Set up account</text><text x="1105" y="284">Confirm details</text>
 <text x="815" y="815" fill="#fff" font-weight="600">Manual re-entry</text><text x="815" y="848" fill="#fff" font-size="20">bottleneck to remove</text>
 </g>
-<text x="90" y="100" font-size="28" fill="#E9EAE3" letter-spacing="1">Customer onboarding, as-is</text>
+<text x="90" y="100" font-size="28" fill="#FCE1EB" letter-spacing="1">Customer onboarding, as-is</text>
 </svg>

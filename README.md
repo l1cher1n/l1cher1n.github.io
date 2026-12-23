@@ -15,7 +15,7 @@ Website tĩnh, HTML + CSS + JavaScript thuần, không framework, không build. 
 
 Thêm một tranh = thêm một dòng vào `LC.gallery` (`illustration` hoặc `design`) và hai file ảnh trong `assets/img/art` (`ten.webp`, `ten-s.webp`).
 
-Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt màu riêng cho trang của dự án đó (bỏ `theme` thì trang giữ màu rêu). Trang chi tiết (`project.html#slug`), trang path tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
+Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt màu riêng cho trang của dự án đó (bỏ `theme` thì trang giữ màu hồng). Trang chi tiết (`project.html#slug`), trang path tự cập nhật. `draft: true` sẽ hiện nhãn "update coming soon".
 
 ## Trang
 
@@ -30,7 +30,7 @@ Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt mà
 
 ## Màu
 
-- Xanh rêu `#393D32` (lấy từ PDF), giấy sáng `#EEEFEA`, xanh dương nhấn `#2F8CFF`.
+- Nền gradient hồng có hạt chuyển động (shader trong `js/site.js`), đỏ mâm xôi `#7A1038`, giấy hồng nhạt `#FFF6F9`, hồng nhấn `#FF4F8F`, chữ `#2E0818`.
 - Font: Archivo (Google Fonts), dùng trục độ rộng `font-stretch` cho chữ tiêu đề.
 
 ## Chạy thử trên máy

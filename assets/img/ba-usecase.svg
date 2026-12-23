@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" font-family="Helvetica Neue, Arial, sans-serif">
-<rect width="1600" height="1100" fill="#E9EAE3"/>
-<g fill="none" stroke="#393D32" stroke-width="3" stroke-linecap="round">
+<rect width="1600" height="1100" fill="#FCE1EB"/>
+<g fill="none" stroke="#7A1038" stroke-width="3" stroke-linecap="round">
 <rect x="430" y="120" width="760" height="860" rx="10"/>
 <g id="actor"><circle cx="0" cy="0" r="26"/><path d="M0 26v86M-48 58h96M0 112l-40 70M0 112l40 70"/></g>
 </g>
-<g fill="none" stroke="#393D32" stroke-width="3" stroke-linecap="round">
+<g fill="none" stroke="#7A1038" stroke-width="3" stroke-linecap="round">
 <g transform="translate(200 290)"><circle r="26"/><path d="M0 26v86M-48 58h96M0 112l-40 70M0 112l40 70"/></g>
 <g transform="translate(200 690)"><circle r="26"/><path d="M0 26v86M-48 58h96M0 112l-40 70M0 112l40 70"/></g>
 <g transform="translate(1410 480)"><circle r="26"/><path d="M0 26v86M-48 58h96M0 112l-40 70M0 112l40 70"/></g>
 <path d="M260 340 L520 250M260 350 L520 420M260 360 L520 600M260 750 L520 600M260 760 L520 790M1350 530 L1100 420M1350 540 L1100 790M1350 520 L1100 250" stroke-width="2"/>
 </g>
-<g stroke="#393D32" stroke-width="3" fill="#F4F5F0">
+<g stroke="#7A1038" stroke-width="3" fill="#FFF6F9">
 <ellipse cx="810" cy="250" rx="290" ry="62"/>
 <ellipse cx="810" cy="600" rx="290" ry="62"/>
 <ellipse cx="810" cy="790" rx="290" ry="62"/>
 </g>
-<ellipse cx="810" cy="420" rx="290" ry="62" fill="#2F8CFF" stroke="#1D5FC2" stroke-width="3"/>
-<g stroke="#393D32" stroke-width="2" stroke-dasharray="10 9" fill="none"><path d="M810 482 L810 538"/><path d="M810 852 L810 900"/></g>
-<ellipse cx="810" cy="925" rx="180" ry="38" fill="none" stroke="#393D32" stroke-width="2" stroke-dasharray="10 9"/>
-<g font-size="30" fill="#1E2119" text-anchor="middle">
+<ellipse cx="810" cy="420" rx="290" ry="62" fill="#F0407F" stroke="#A00C42" stroke-width="3"/>
+<g stroke="#7A1038" stroke-width="2" stroke-dasharray="10 9" fill="none"><path d="M810 482 L810 538"/><path d="M810 852 L810 900"/></g>
+<ellipse cx="810" cy="925" rx="180" ry="38" fill="none" stroke="#7A1038" stroke-width="2" stroke-dasharray="10 9"/>
+<g font-size="30" fill="#2E0818" text-anchor="middle">
 <text x="810" y="260">Find a free slot</text>
 <text x="810" y="430" fill="#fff" font-weight="600">Book appointment</text>
 <text x="810" y="610">Check in patient</text>
@@ -26,5 +26,5 @@
 <text x="810" y="934" font-size="24">«include» Send reminder</text>
 <text x="200" y="510">Patient</text><text x="200" y="910">Receptionist</text><text x="1410" y="700">Doctor</text>
 </g>
-<text x="460" y="168" font-size="26" fill="#393D32" letter-spacing="1">Clinic booking system</text>
+<text x="460" y="168" font-size="26" fill="#7A1038" letter-spacing="1">Clinic booking system</text>
 </svg>

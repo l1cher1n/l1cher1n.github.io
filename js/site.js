@@ -115,14 +115,14 @@
   if (!RM && dials.length) onScroll(y => dials.forEach((d, i) => (d.style.rotate = `${(i % 2 ? -1 : 1) * y * 0.045}deg`)));
 
   /* =================================================================
-     Moss water: one WebGL canvas behind the page. It only renders
+     Grainy pink gradient: one WebGL canvas behind the page. It only renders
      while a [data-fluid] section is on screen. Pointer stirs it.
      ================================================================= */
   const theme = $('[data-project]') ? (D.projects.find(p => p.slug === decodeURIComponent(location.hash.slice(1))) || {}).theme : null;
   if (theme) {
     const set = (k, v) => root.style.setProperty(k, v);
     root.classList.add('themed');
-    set('--moss', theme.bg); set('--paper', theme.card); set('--paper-0', theme.card + '00'); set('--paper-2', theme.tile);
+    set('--moss', theme.bg); set('--bg', theme.bg); set('--paper', theme.card); set('--paper-0', theme.card + '00'); set('--paper-2', theme.tile);
     set('--ink', theme.ink); set('--ink-2', theme.soft); set('--line', theme.ink + '26'); set('--line-l', theme.ink + '2E');
     set('--blue', theme.accent); set('--blue-ink', theme.accent);
     theme.wash.forEach((c, i) => set(`--c${i + 1}`, c));
@@ -137,26 +137,34 @@
     const gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
     if (!gl) { cv.remove(); root.classList.add('no-gl'); return; }
     const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const FS = `precision mediump float;
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 uniform vec2 r;uniform float t;uniform vec2 m;uniform float e;uniform float z;uniform vec3 b;uniform vec3 w[4];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float g1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<3;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
 void main(){
  vec2 uv=gl_FragCoord.xy/r;float k=r.x/r.y;
  vec2 p=vec2(uv.x*k,uv.y)*1.35;vec2 mp=vec2(m.x*k,m.y)*1.35;
  vec2 dv=p-mp;float a=e*exp(-dot(dv,dv)*3.5)*1.7;float ca=cos(a),sa=sin(a);p=mp+mat2(ca,-sa,sa,ca)*dv;
- float T=t*.03;
- vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T));
- vec2 s=vec2(fbm(p+4.*q+vec2(1.7,9.2)+.7*T),fbm(p+4.*q+vec2(8.3,2.8)-.6*T));
- float f=fbm(p+4.*s);
- vec3 deep=vec3(.155,.17,.13),moss=vec3(.224,.239,.196),mist=vec3(.50,.52,.41);
- vec3 c=mix(deep,moss,smoothstep(.25,.6,f));
- c=mix(c,mist,smoothstep(.58,.92,f)*.6*clamp(length(q)*1.1,0.,1.));
- vec3 blue=vec3(.09,.38,.90);float nw=clamp(1.-k,0.,.6);
- c=mix(c,blue,smoothstep(.40-.2*nw,.74-.2*nw,f)*smoothstep(.30-.25*nw,.62-.25*nw,q.y)*.88);
- c=mix(c,blue,clamp(a*.55,0.,.55)*smoothstep(.25,.70,f));
- c*=1.-.22*length(uv-vec2(.5,.5));
+ float T=t*.05;
+ vec2 q=vec2(fbm(p*.9+vec2(0.,T)),fbm(p*.9+vec2(5.2,1.3)-T));
+ float f=fbm(p*.8+2.4*q+vec2(1.7,9.2)+.6*T);
+ vec2 g0=uv+(q-.5)*.75;
+ vec3 rasp=vec3(.89,.27,.50),hot=vec3(.96,.47,.67),orchid=vec3(.95,.63,.78),cream=vec3(1.,.90,.88),glow=vec3(1.,.975,.985);
+ vec3 c=mix(orchid,hot,smoothstep(.35,.72,f));
+ c=mix(c,rasp,smoothstep(.62,1.02,g0.y+(f-.5)*.35)*.92);
+ c=mix(c,rasp,smoothstep(.80,1.12,g0.x+(q.y-.5)*.4)*.55);
+ c=mix(c,cream,smoothstep(.55,.05,length((g0-vec2(.62,.62))*vec2(1.,1.5)))*.60);
+ c=mix(c,glow,smoothstep(.62,.08,length((g0-vec2(.24,.42))*vec2(1.,1.15)))*.95);
+ c=mix(c,rasp,clamp(a*.5,0.,.5)*smoothstep(.30,.65,f));
+ float fr=mod(floor(t*14.),64.);float gr=g1(gl_FragCoord.xy+fr*vec2(37.,59.));
+ float lum=dot(c,vec3(.3,.59,.11));
+ c+=(gr-.5)*mix(.34,.13,smoothstep(.45,.95,lum));
  if(z>.5){
   vec2 g=p/1.35+(q-.5)*.35;float o=max(1.,.8/k);
   c=mix(b,w[0],.46*exp(-6.*o*dot(g-vec2(k*.95+.06*sin(T*5.),.80),g-vec2(k*.95+.06*sin(T*5.),.80))));
@@ -179,7 +187,7 @@ void main(){
       const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
       gl.uniform1f(U('z'), 1); gl.uniform3fv(U('b'), rgb(theme.bg)); gl.uniform3fv(U('w'), theme.wash.flatMap(rgb));
     }
-    const S = innerWidth > 1400 ? .42 : .5;
+    const S = theme ? .5 : innerWidth > 1600 ? .75 : 1; // one grain per pixel
     let W = 0, H = 0;
     const size = () => { W = Math.max(2, Math.round(innerWidth * S)); H = Math.max(2, Math.round(innerHeight * S)); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); };
     size();
@@ -304,13 +312,14 @@ void main(){
   // hero portrait tilt
   const hero = $('.hero');
   if (hero && FINE && !RM) {
-    const tilt = $('.tilt', hero);
+    const tilt = $('.tilt', hero), name = $('.hero__name', hero);
     hero.addEventListener('pointermove', e => {
       const r = hero.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      tilt.style.transform = `rotateY(${px * 9}deg) rotateX(${-py * 7}deg) translate3d(${px * 10}px,${py * 8}px,0)`;
+      tilt.style.transform = `translate3d(${px * -22}px,${py * -12}px,0)`;
+      name.style.transform = `translate3d(${px * 26}px,${py * 14}px,0)`;
     });
-    hero.addEventListener('pointerleave', () => (tilt.style.transform = ''));
+    hero.addEventListener('pointerleave', () => (tilt.style.transform = name.style.transform = ''));
   }
 
   // two paths: hovering a button develops that character
@@ -549,7 +558,7 @@ void main(){
       cx.drawImage(pic, (W - w) / 2, (H - h) * .22, w, h);
       // shade behind the menu and the title so the text stays readable
       const g = cx.createLinearGradient(0, 0, 0, H);
-      [[0, .62], [.14, .3], [.24, 0], [.34, 0], [.46, .5], [1, .72]].forEach(([p, o]) => g.addColorStop(p, `rgba(42,45,36,${o})`));
+      [[0, .62], [.14, .3], [.24, 0], [.34, 0], [.46, .5], [1, .72]].forEach(([p, o]) => g.addColorStop(p, `rgba(255,238,245,${o})`));
       cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
     };
     hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(), now = performance.now(); if (now - lastHand > 600) lx = null; lastHand = now; dab((e.clientX - r.left) * S, (e.clientY - r.top) * S, now); }, { passive: true });
