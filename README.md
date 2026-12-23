@@ -30,7 +30,7 @@ Thêm một use case = thêm một object vào `LC.projects`. `theme` đặt mà
 
 ## Màu
 
-- Nền gradient hồng có hạt chuyển động (shader trong `js/site.js`), đỏ mâm xôi `#B00650`, giấy hồng nhạt `#FFF1F7`, hồng nhấn `#FF2B88`, chữ `#2E0818`, vàng chanh `#F6FF1A` cho chữ lớn. Viền ren: `assets/img/lace.svg`.
+- Nền gradient hồng có hạt chuyển động (shader trong `js/site.js`), đỏ mâm xôi `#B00650`, giấy hồng nhạt `#FFF1F7`, hồng nhấn `#FF2B88`, chữ `#2E0818`, vàng chanh `#F3F65C` cho chữ lớn. Viền ren: `assets/img/lace.svg`.
 - Font: Archivo (Google Fonts), dùng trục độ rộng `font-stretch` cho chữ tiêu đề.
 
 ## Chạy thử trên máy
